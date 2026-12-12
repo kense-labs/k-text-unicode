@@ -1,0 +1,8 @@
+{
+  "scope": "Unicode 16.0.0 通用类别、字母判定和 UTF-8 错误偏移。",
+  "domain": "ASCII 全集的大小写字母与非字母。",
+  "mutant": [
+    "fn letter(cp: i64) -> bool { let s = lookup_property(cp); return s[0] == 'L'; }",
+    "fn letter(cp: i64) -> bool { let s = lookup_property(cp); return s[0] == 'N'; }"
+  ]
+}
