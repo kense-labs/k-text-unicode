@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `13df2645ede3a7c07d94e734f208465ba7f25d70`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `7143fef7e6c9eccc6d7acaeeee2235e4d13fa152`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Unicode 16.0.0 通用类别、字母判定和 UTF-8 错误偏移。
 - [独立判据及枚举](model.k) 生成 128 个观察值，期望为真的有 52 个，为假的有 76 个。
 - 输入边界为ASCII 全集的大小写字母与非字母。
