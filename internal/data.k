@@ -1,9 +1,17 @@
 // Unicode 16.0.0. Data only from https://www.unicode.org/Public/16.0.0/ucd/
 namespace data;
-fn lookup(rows: const i64[:], cp: i64) -> i64 {
+inline fn lookup(rows: const i64[:], cp: i64) -> i64 {
     var lo = 0; var hi = rows.len / 3;
-    while lo < hi { let mid = lo + (hi - lo) / 2; let i = mid * 3;
-        if cp < rows[i] { hi = mid; } else if cp > rows[i + 1] { lo = mid + 1; } else { return rows[i + 2]; } }
+    while lo < hi {
+        let mid = lo + ((hi - lo) >> 1);
+        let i = mid * 3; let i2 = i + 2;
+        if i >= 0 && i2 < rows.len {
+            let s = rows[i..i2 + 1];
+            if s.len == 3 {
+                if cp < s[0] { hi = mid; } else if cp > s[1] { lo = mid + 1; } else { return s[2]; }
+            }
+        }
+    }
     return 0;
 }
 let CATEGORY: i64[10104] = [
@@ -514,4 +522,4 @@ let CATEGORY: i64[10104] = [
     194560, 195101, 15, 196608, 201546, 15, 201552, 205743, 15, 917505, 917505, 17, 917536, 917631, 17, 917760, 917999, 22, 983040, 1048573,
     29, 1048576, 1114109, 29,
 ];
-fn category(cp: i64) -> i64 { return lookup(CATEGORY[..], cp); }
+inline fn category(cp: i64) -> i64 { return lookup(CATEGORY[..], cp); }
